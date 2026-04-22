@@ -1,0 +1,480 @@
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HerCycle - Track and understand your menstrual cycle">
+  <meta name="author" content="HerCycle Team">
+  <title>HerCycle | Menstrual Cycle Tracker</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-pink: #f48fb1;
+      --dark-pink: #b9314f;
+      --light-pink: #ffe6ef;
+      --soft-white: #fff;
+      --light-purple: #e6cfe6;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light-pink);
+      color: #333;
+    }
+    
+    .navbar {
+      background: linear-gradient(to right, var(--primary-pink), var(--dark-pink)) !important;
+      box-shadow: 0 2px 10px rgba(185, 49, 79, 0.2);
+    }
+    
+    .navbar-brand, .nav-link {
+      color: white !important;
+      font-weight: 500;
+    }
+    
+    .navbar-brand {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .navbar-brand i {
+      margin-right: 8px;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-pink);
+      border-color: var(--primary-pink);
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--dark-pink);
+      border-color: var(--dark-pink);
+    }
+    
+    .btn-outline-primary {
+      color: var(--dark-pink);
+      border-color: var(--dark-pink);
+    }
+    
+    .btn-outline-primary:hover {
+      background-color: var(--dark-pink);
+      color: white;
+    }
+    
+    .carousel-item {
+      height: 500px;
+      overflow: hidden;
+    }
+    
+    .carousel-caption {
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+      padding: 25px;
+      color: #333;
+      bottom: 40px;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .carousel-caption h1 {
+      color: var(--dark-pink);
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    
+    .carousel-control-prev, .carousel-control-next {
+      width: 5%;
+    }
+    
+    .feature-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 40px;
+    }
+    
+    .marketing h2 {
+      color: var(--dark-pink);
+      font-weight: 600;
+      margin-top: 15px;
+    }
+    
+    .marketing .col-lg-4 {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .marketing .col-lg-4 p {
+      margin-right: .75rem;
+      margin-left: .75rem;
+    }
+    
+    .featurette-divider {
+      margin: 5rem 0;
+      border-top: 1px solid var(--primary-pink);
+      opacity: 0.3;
+    }
+    
+    .featurette-heading {
+      color: var(--dark-pink);
+      font-weight: 700;
+    }
+    
+    .featurette-image {
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .cycle-phase {
+      background-color: white;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+    }
+    
+    .cycle-phase:hover {
+      transform: translateY(-5px);
+    }
+    
+    .phase-icon {
+      font-size: 2rem;
+      color: var(--primary-pink);
+      margin-bottom: 15px;
+    }
+    
+    .phase-title {
+      color: var(--dark-pink);
+      font-weight: 600;
+    }
+    
+    footer {
+      background: linear-gradient(to right, var(--primary-pink), var(--dark-pink));
+      color: white;
+      padding: 40px 0 20px;
+    }
+    
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+    
+    footer a:hover {
+      text-decoration: underline;
+    }
+    
+    .social-icons {
+      font-size: 1.5rem;
+      margin: 15px 0;
+    }
+    
+    .social-icons a {
+      margin: 0 10px;
+    }
+    
+    .carousel-image {
+      object-fit: cover;
+      height: 100%;
+      width: 100%;
+      filter: brightness(0.8);
+    }
+    
+    .carousel-indicators button {
+      background-color: var(--primary-pink);
+    }
+    
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      background-color: var(--primary-pink);
+      border-radius: 50%;
+      padding: 15px;
+    }
+    
+    .bg-light-pink {
+      background-color: var(--light-pink);
+    }
+    
+    .text-pink {
+      color: var(--dark-pink);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+      <div class="container-fluid">
+       <a class="navbar-brand" href="#">
+  <img src="logo.webp" alt="HerCycle Logo" style="height:40px; margin-right:8px; border-radius: 250px;"></a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <ul class="navbar-nav me-auto mb-2 mb-md-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link"  href="track.html" >Tracking</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="health.html">Health Tips</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="community.html">Community</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">contact Us</a>
+            </li>
+          </ul>
+          <div class="d-flex">
+            <button class="btn btn-outline-light me-2" type="button"><a href="finallogin.html">Login</a></button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div id="myCarousel" class="carousel slide mb-6" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="carousel-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1595867818082-083862f3aaf4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center;"></div>
+          <div class="container">
+            <div class="carousel-caption">
+              <h1>Understand Your Cycle</h1>
+              <p>Track your menstrual cycle with precision and gain insights into your body's natural rhythm.</p>
+              <p><a class="btn btn-lg btn-primary" href="#">Get Started</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="carousel-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center;"></div>
+          <div class="container">
+            <div class="carousel-caption">
+              <h1>Personalized Health Insights</h1>
+              <p>Receive customized recommendations based on your cycle phase and symptoms.</p>
+              <p><a class="btn btn-lg btn-primary" href="#">Learn More</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="carousel-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1519014816548-bf5fe059798b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center;"></div>
+          <div class="container">
+            <div class="carousel-caption">
+              <h1>Join Our Supportive Community</h1>
+              <p>Connect with others, share experiences, and find support throughout your journey.</p>
+              <p><a class="btn btn-lg btn-primary" href="#">Join Now</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <!-- Marketing messaging and featurettes -->
+    <div class="container marketing">
+      <!-- Three columns of text below the carousel -->
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="feature-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <h2 class="fw-normal">Cycle Tracking</h2>
+          <p>Track your menstrual cycle with our easy-to-use calendar. Predict your period, ovulation days, and fertile window with accuracy.</p>
+          <p><a class="btn btn-secondary" href="#">View details &raquo;</a></p>
+        </div>
+        <div class="col-lg-4">
+          <div class="feature-icon">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <h2 class="fw-normal">Symptom Logging</h2>
+          <p>Record physical and emotional symptoms throughout your cycle. Identify patterns and better understand your body's signals.</p>
+          <p><a class="btn btn-secondary" href="#">View details &raquo;</a></p>
+        </div>
+        <div class="col-lg-4">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h2 class="fw-normal">Health Analytics</h2>
+          <p>Get personalized insights and visual reports about your cycle patterns, symptoms, and overall reproductive health.</p>
+          <p><a class="btn btn-secondary" href="#">View details &raquo;</a></p>
+        </div>
+      </div>
+
+      <!-- Cycle phases section -->
+      <div class="row mt-5 pt-5">
+        <h2 class="text-center mb-5 featurette-heading">Understanding Your Cycle Phases</h2>
+        
+        <div class="col-md-3">
+          <div class="cycle-phase">
+            <div class="phase-icon">
+              <i class="fas fa-tint"></i>
+            </div>
+            <h3 class="phase-title">Menstrual Phase</h3>
+            <p>Days 1-5: Your period begins as the uterus sheds its lining. This is when bleeding occurs.</p>
+          </div>
+        </div>
+        
+        <div class="col-md-3">
+          <div class="cycle-phase">
+            <div class="phase-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <h3 class="phase-title">Follicular Phase</h3>
+            <p>Days 1-13: Your body prepares for ovulation by developing follicles in the ovaries.</p>
+          </div>
+        </div>
+        
+        <div class="col-md-3">
+          <div class="cycle-phase">
+            <div class="phase-icon">
+              <i class="fas fa-egg"></i>
+            </div>
+            <h3 class="phase-title">Ovulation</h3>
+            <p>Day 14: An egg is released from the ovary. This is your most fertile time of the cycle.</p>
+          </div>
+        </div>
+        
+        <div class="col-md-3">
+          <div class="cycle-phase">
+            <div class="phase-icon">
+              <i class="fas fa-cloud-sun"></i>
+            </div>
+            <h3 class="phase-title">Luteal Phase</h3>
+            <p>Days 15-28: The body prepares for a potential pregnancy. If no pregnancy occurs, the cycle restarts.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- START THE FEATURETTES -->
+      <hr class="featurette-divider">
+
+      <div class="row featurette">
+        <div class="col-md-7">
+          <h2 class="featurette-heading fw-normal lh-1">Track your symptoms. <span class="text-body-secondary">Understand your patterns.</span></h2>
+          <p class="lead">Our intuitive symptom tracker helps you record physical and emotional changes throughout your cycle. Identify patterns, predict symptoms, and better understand how your cycle affects your daily life.</p>
+        </div>
+        <div class="col-md-5">
+          <div class="featurette-image" style="background: linear-gradient(rgba(244, 143, 177, 0.2), rgba(185, 49, 79, 0.2)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); height: 300px; background-size: cover; border-radius: 15px;"></div>
+        </div>
+      </div>
+
+      <hr class="featurette-divider">
+
+      <div class="row featurette">
+        <div class="col-md-7 order-md-2">
+          <h2 class="featurette-heading fw-normal lh-1">Personalized insights. <span class="text-body-secondary">Better health decisions.</span></h2>
+          <p class="lead">Our algorithm analyzes your cycle data to provide personalized recommendations for nutrition, exercise, and self-care based on your current cycle phase. Make informed decisions about your health and wellbeing.</p>
+        </div>
+        <div class="col-md-5 order-md-1">
+          <div class="featurette-image" style="background: linear-gradient(rgba(244, 143, 177, 0.2), rgba(185, 49, 79, 0.2)), url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); height: 300px; background-size: cover; border-radius: 15px;"></div>
+        </div>
+      </div>
+
+      <hr class="featurette-divider">
+
+      <div class="row featurette">
+        <div class="col-md-7">
+          <h2 class="featurette-heading fw-normal lh-1">Community support. <span class="text-body-secondary">You're not alone.</span></h2>
+          <p class="lead">Connect with others who understand what you're going through. Share experiences, get advice, and find support in our safe and moderated community space. Together, we can break the stigma around menstrual health.</p>
+        </div>
+        <div class="col-md-5">
+          <div class="featurette-image" style="background: linear-gradient(rgba(244, 143, 177, 0.2), rgba(185, 49, 79, 0.2)), url('https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); height: 300px; background-size: cover; border-radius: 15px;"></div>
+        </div>
+      </div>
+
+      <hr class="featurette-divider">
+    </div>
+
+    <!-- Footer -->
+    <footer class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">C:\Users\srin\Desktop\full stack\home.html
+          <h5>HerCycle</h5>
+          <p>Empowering people to understand and care for their menstrual health through accurate tracking, education, and community support.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 mb-4">
+          <h5>Features</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">Cycle Tracking</a></li>
+            <li><a href="#">Symptom Logging</a></li>
+            <li><a href="#">Health Reports</a></li>
+            <li><a href="#">Reminders</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 mb-4">
+          <h5>Resources</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">Education</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Community</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 mb-4">
+          <h5>Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 mb-4">
+          <h5>Download</h5>
+          <p>Get our app for a better experience</p>
+          <div class="d-flex flex-column">
+            <button class="btn btn-light mb-2">App Store</button>
+            <button class="btn btn-light">Google Play</button>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between py-4 my-4 border-top">
+        <p>&copy; 2023 HerCycle, Inc. All rights reserved.</p>
+        <ul class="list-unstyled d-flex">
+          <li class="ms-3"><a href="#">Privacy</a></li>
+          <li class="ms-3"><a href="#">Terms</a></li>
+          <li class="ms-3"><a href="#">Support</a></li>
+        </ul>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

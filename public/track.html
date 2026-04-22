@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HerCycle | Period Tracker</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary-pink: #f48fb1;
+  --dark-pink: #b9314f;
+  --light-pink: #ffe6ef;
+  --soft-white: #fff;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--light-pink);
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-custom {
+  background: linear-gradient(to right, var(--primary-pink), var(--dark-pink));
+  padding: 10px 20px;
+}
+
+.navbar-custom .navbar-brand {
+  color: white;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.navbar-custom .btn-back {
+  background: white;
+  color: var(--dark-pink);
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 5px 15px;
+  border: none;
+}
+
+.navbar-custom .btn-back:hover {
+  background: #ffe6ef;
+}
+
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+h2 {
+  color: var(--dark-pink);
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.card {
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+input, select {
+  border-radius: 30px;
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+}
+
+.btn-custom {
+  background: linear-gradient(to right, var(--primary-pink), var(--dark-pink));
+  color: white;
+  border-radius: 30px;
+  padding: 10px 20px;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-custom:hover {
+  background: linear-gradient(to right, var(--dark-pink), var(--primary-pink));
+}
+
+/* Calendar styles */
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.day-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+}
+
+.day-circle:hover {
+  transform: scale(1.1);
+}
+
+.period { background: var(--primary-pink); color: white; }
+.fertile { background: #ffcccb; }
+.ovulation { background: var(--dark-pink); color: white; }
+
+#summaryCard {
+  text-align: center;
+  padding: 15px;
+  border-radius: 15px;
+  background: var(--soft-white);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+#quote {
+  font-style: italic;
+  margin-top: 5px;
+  color: var(--dark-pink);
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-custom d-flex justify-content-between align-items-center">
+  <a class="navbar-brand" href="#">HerCycle</a>
+  <button class="btn btn-back" onclick="history.back()"><i class="fas fa-arrow-left"></i> Back</button>
+</nav>
+
+<div class="container">
+  <h2>HerCycle | Period Tracker</h2>
+
+  <div id="summaryCard">
+    <h4 id="currentCycle"></h4>
+    <p id="nextPeriod"></p>
+    <p id="fertileWindow"></p>
+    <p id="quote"></p>
+  </div>
+
+  <div class="card p-4">
+    <form id="cycleForm" class="d-flex flex-column gap-3">
+      <div>
+        <label>Last Period Start Date:</label>
+        <input type="date" id="startDate" required>
+      </div>
+      <div>
+        <label>Cycle Length (days):</label>
+        <input type="number" id="cycleLength" min="20" max="40" value="28" required>
+      </div>
+      <div>
+        <label>Period Duration (days):</label>
+        <input type="number" id="periodDays" min="3" max="10" value="5" required>
+      </div>
+      <button type="submit" class="btn btn-custom mt-2">Update Tracker</button>
+    </form>
+  </div>
+
+  <div id="calendar" class="mt-4"></div>
+
+  <div id="cycleHistory" class="mt-4">
+    <h4 style="color: var(--dark-pink); text-align:center;">Cycle History & Predictions</h4>
+    <div class="table-responsive">
+      <table class="table table-bordered mt-2 text-center">
+        <thead>
+          <tr>
+            <th>Cycle #</th>
+            <th>Start Date</th>
+            <th>Period Days</th>
+            <th>Fertile Window</th>
+            <th>Ovulation Day</th>
+          </tr>
+        </thead>
+        <tbody id="cycleTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+// Quotes
+const quotes = [
+  "Take care of your body, it's the only place you have to live.",
+  "Listen to your body; it tells you what it needs.",
+  "Empowered women empower cycles.",
+  "Your cycle is part of your superpower."
+];
+
+// Update summary
+function updateSummary(startDate, cycleLength, periodLength) {
+  const start = new Date(startDate);
+  const nextPeriod = new Date(start);
+  nextPeriod.setDate(nextPeriod.getDate() + cycleLength);
+
+  const ovulation = new Date(start);
+  ovulation.setDate(start.getDate() + cycleLength - 14);
+
+  const fertileStart = new Date(ovulation);
+  fertileStart.setDate(ovulation.getDate() - 5);
+  const fertileEnd = new Date(ovulation);
+
+  document.getElementById("currentCycle").textContent = `Current Cycle: ${start.toLocaleDateString()}`;
+  document.getElementById("nextPeriod").textContent = `Next Period: ${nextPeriod.toLocaleDateString()}`;
+  document.getElementById("fertileWindow").textContent = `Fertile Window: ${fertileStart.toLocaleDateString()} - ${fertileEnd.toLocaleDateString()}`;
+  document.getElementById("quote").textContent = quotes[Math.floor(Math.random()*quotes.length)];
+}
+
+// Generate calendar
+function generateCalendar(startDate, cycleLength, periodLength){
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  const start = new Date(startDate);
+  const ovulation = new Date(start);
+  ovulation.setDate(start.getDate() + cycleLength - 14);
+
+  const fertileStart = new Date(ovulation);
+  fertileStart.setDate(ovulation.getDate() - 5);
+  const fertileEnd = new Date(ovulation);
+
+  for(let i=1; i<=cycleLength; i++){
+    const day = document.createElement("div");
+    day.classList.add("day-circle");
+    day.textContent = i;
+
+    if(i <= periodLength) day.classList.add("period");
+    if(i >= fertileStart.getDate() - start.getDate() + 1 && i <= fertileEnd.getDate() - start.getDate() + 1) day.classList.add("fertile");
+    if(i === ovulation.getDate() - start.getDate() + 1) day.classList.add("ovulation");
+
+    day.title = `Day ${i}`;
+    day.addEventListener("click", () => {
+      alert(`Day ${i} info\n${day.classList.contains('period') ? 'Period Day' : ''}\n${day.classList.contains('fertile') ? 'Fertile Day' : ''}\n${day.classList.contains('ovulation') ? 'Ovulation' : ''}`);
+    });
+
+    calendar.appendChild(day);
+  }
+}
+
+// Generate cycle history table
+function generateCycleHistory(startDate, cycleLength, periodLength){
+  const tableBody = document.getElementById("cycleTableBody");
+  tableBody.innerHTML = "";
+  let start = new Date(startDate);
+
+  for(let i=1; i<=6; i++){
+    const startStr = start.toLocaleDateString('en-GB');
+    const periodEnd = new Date(start);
+    periodEnd.setDate(periodEnd.getDate() + periodLength - 1);
+
+    const ovulation = new Date(start);
+    ovulation.setDate(start.getDate() + cycleLength - 14);
+
+    const fertileStart = new Date(ovulation);
+    fertileStart.setDate(ovulation.getDate() - 5);
+    const fertileEnd = new Date(ovulation);
+
+    tableBody.innerHTML += `
+      <tr>
+        <td>${i}</td>
+        <td>${startStr}</td>
+        <td>${startStr} - ${periodEnd.toLocaleDateString('en-GB')}</td>
+        <td>${fertileStart.toLocaleDateString('en-GB')} - ${fertileEnd.toLocaleDateString('en-GB')}</td>
+        <td>${ovulation.toLocaleDateString('en-GB')}</td>
+      </tr>
+    `;
+
+    start.setDate(start.getDate() + cycleLength);
+  }
+}
+
+// Form submit
+document.getElementById("cycleForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const startDate = document.getElementById("startDate").value;
+  const cycleLength = parseInt(document.getElementById("cycleLength").value);
+  const periodLength = parseInt(document.getElementById("periodDays").value);
+
+  localStorage.setItem("lastCycleStart", startDate);
+  localStorage.setItem("cycleLength", cycleLength);
+  localStorage.setItem("periodDays", periodLength);
+
+  generateCalendar(startDate, cycleLength, periodLength);
+  generateCycleHistory(startDate, cycleLength, periodLength);
+  updateSummary(startDate, cycleLength, periodLength);
+});
+
+// Load saved data
+window.addEventListener("load", () => {
+  const savedDate = localStorage.getItem("lastCycleStart");
+  const savedLength = localStorage.getItem("cycleLength");
+  const savedPeriod = localStorage.getItem("periodDays");
+
+  if(savedDate && savedLength && savedPeriod){
+    document.getElementById("startDate").value = savedDate;
+    document.getElementById("cycleLength").value = savedLength;
+    document.getElementById("periodDays").value = savedPeriod;
+
+    generateCalendar(savedDate, savedLength, savedPeriod);
+    generateCycleHistory(savedDate, savedLength, savedPeriod);
+    updateSummary(savedDate, savedLength, savedPeriod);
+  }
+});
+</script>
+</body>
+</html>

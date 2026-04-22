@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HerCycle | Booking Records</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary-pink: #f48fb1;
+  --dark-pink: #b9314f;
+  --light-pink: #ffe6ef;
+  --soft-white: #fff;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--light-pink);
+  padding: 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+h2 {
+  color: var(--dark-pink);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.card {
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  background: var(--soft-white);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.table thead th {
+  background: var(--dark-pink);
+  color: white;
+  text-align: center;
+}
+
+.table tbody td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #ffe6ef;
+}
+
+/* Navbar styling */
+.navbar {
+  background: var(--primary-pink);
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 20px;
+}
+
+.navbar-brand {
+  color: white;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand img {
+  height: 35px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+
+.navbar .btn-back {
+  background: white;
+  color: var(--dark-pink);
+  border-radius: 30px;
+  font-weight: 600;
+  padding: 5px 15px;
+  margin-right: 15px;
+}
+
+.navbar .btn-back:hover {
+  background: var(--dark-pink);
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md">
+  <div class="container">
+    <button class="btn btn-back" onclick="history.back()">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+    <a class="navbar-brand" href="#">
+      <img src="logo.webp" alt="HerCycle Logo"> HerCycle
+    </a>
+  </div>
+</nav>
+
+<div class="container">
+  <h2>Doctor Consultation Bookings</h2>
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped mb-0">
+        <thead>
+          <tr>
+            <th>Doctor</th>
+            <th>Specialization</th>
+            <th>Patient</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Type</th>
+            <th>Problem</th>
+            <th>Date</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="bookingTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+async function loadBookings() {
+  try {
+    const res = await fetch('/api/bookings');
+    const data = await res.json();
+
+    const table = document.getElementById('bookingTable');
+    table.innerHTML = '';
+
+    data.forEach(b => {
+      const row = `
+        <tr>
+          <td>${b.doctor.name}</td>
+          <td>${b.doctor.specialization || '-'}</td>
+          <td>${b.patient.name}</td>
+          <td>${b.patient.contact}</td>
+          <td>${b.patient.email}</td>
+          <td>${b.consultation.type}</td>
+          <td>${b.consultation.problem}</td>
+          <td>${b.consultation.date}</td>
+          <td>${b.consultation.time}</td>
+        </tr>
+      `;
+      table.innerHTML += row;
+    });
+  } catch(err) {
+    console.error('Failed to load bookings:', err);
+    document.getElementById('bookingTable').innerHTML = '<tr><td colspan="9">Failed to load bookings</td></tr>';
+  }
+}
+
+loadBookings();
+</script>
+
+</body>
+</html>

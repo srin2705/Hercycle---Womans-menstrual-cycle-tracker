@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HerCycle | Login / Signup</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1d2b64, #f8cdda);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .form-container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px;
+      width: 350px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2 id="formTitle">Login</h2>
+
+    <form id="loginFormElement">
+      <input type="email" id="loginEmail" class="form-control mb-2" placeholder="Email" required />
+      <input type="password" id="loginPassword" class="form-control mb-3" placeholder="Password" required />
+      <button class="btn btn-light w-100 mb-3" type="submit">Login</button>
+      <p>Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+    </form>
+
+    <form id="signupFormElement" style="display:none;">
+      <input type="text" id="signupName" class="form-control mb-2" placeholder="Name" required />
+      <input type="email" id="signupEmail" class="form-control mb-2" placeholder="Email" required />
+      <input type="password" id="signupPassword" class="form-control mb-2" placeholder="Password" required />
+      <input type="password" id="signupConfirmPassword" class="form-control mb-3" placeholder="Confirm Password" required />
+      <button class="btn btn-light w-100 mb-3" type="submit">Sign Up</button>
+      <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+    </form>
+  </div>
+
+  <script>
+    // Toggle forms
+    $("#showSignup").click(() => {
+      $("#loginFormElement").hide();
+      $("#signupFormElement").show();
+      $("#formTitle").text("Sign Up");
+    });
+    $("#showLogin").click(() => {
+      $("#signupFormElement").hide();
+      $("#loginFormElement").show();
+      $("#formTitle").text("Login");
+    });
+
+    // Login
+    $("#loginFormElement").submit(function (e) {
+      e.preventDefault();
+      let email = $("#loginEmail").val().trim();
+      let password = $("#loginPassword").val().trim();
+
+      $.post("/login", { email, password }, function (data) {
+        if (data.success) {
+          localStorage.setItem("username", data.name);
+          window.location.href = "/";
+        } else {
+          alert("❌ " + data.msg);
+        }
+      });
+    });
+
+    // Signup
+    $("#signupFormElement").submit(function (e) {
+      e.preventDefault();
+      let name = $("#signupName").val().trim();
+      let email = $("#signupEmail").val().trim();
+      let password = $("#signupPassword").val().trim();
+      let confirmPassword = $("#signupConfirmPassword").val().trim();
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+      }
+
+      $.post("/signup", { name, email, password }, function (data) {
+        if (data.success) {
+          alert("🎉 Signup successful!");
+          $("#showLogin").click();
+        } else {
+          alert("❌ " + data.msg);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

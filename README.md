@@ -2,10 +2,6 @@
 
 A full-stack web application that helps individuals track and predict menstrual cycles, log symptoms, and access personalized health insights.
 
-> **Course Project** — UBCA301L: Full Stack Application Development  
-> **Institution** — Vellore Institute of Technology (VIT), November 2025  
-> **Team** — Kamalika Shree.V (23BCA0110) · Gopika.N (23BCA0135) · Sriram.S (23BCA0283)  
-> **Guide** — Dr. Kavitha B.R
 
 ---
 
